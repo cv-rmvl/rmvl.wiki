@@ -1,7 +1,4 @@
 - [[主页面|Home]]
   - [[参考文档|]]
   - [[更新日志|ChangeLog]]
-    - [[older: v0|ChangeLog_v0]]
-    - [[older: v1|ChangeLog_v1]]
-    - [[older: v2|ChangeLog_v2]]
   - [[贡献指引|How_to_contribute]]
