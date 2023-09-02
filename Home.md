@@ -2,23 +2,29 @@
 
 ## 通用资源
 
-+ :books: [参考文档]():
++ :books: [参考文档](https://cv-rmvl.github.io):
 
-    + 开发中: master
+    + 开发中: [master](https://cv-rmvl.github.io/master)
+    + 最新发布: [1.0.0](https://cv-rmvl.github.io/1.0.0)
 
 + :hammer_and_wrench: [更新日志](ChangeLog) \- RMVL 每个版本的亮点
 
 ## 开发中…
 
-+ 存储库和资源:
-  + [RMVL](https://github.com/RoboMaster-Vision/RMVL.git) \- 主存储库，包含自瞄模块和通用模块
-  + [RMVL_mv](https://www.mindvision.com.cn/uploadfiles/SDK/linuxSDK_V2.1.0.37.tar.gz) \- MindVision 迈德威视工业相机 SDK 下载
-  + [RMVL_hik](https://www.hikrobotics.com/cn2/source/support/software/MVS_STD_GML_V2.1.2_221208.zip) \- HikRobot 海康机器人工业相机客户端 SDK
++ 存储库:
+  + [rmvl](https://github.com/cv-rmvl/rmvl.git) \- 主存储库，包含自瞄模块和通用模块
+  + [rmvl_extensions](https://github.com/cv-rmvl/rmvl-vscode-extension.git) \- 语法高亮与代码提示 (VSCode extension for RMVL)
+
++ 硬件设备资源:
+  + [rmvl_mv](https://www.mindvision.com.cn/uploadfiles/SDK/linuxSDK_V2.1.0.37.tar.gz) \- MindVision 迈德威视工业相机 SDK 下载
+  + [rmvl_hik](https://www.hikrobotics.com/cn2/source/support/software/MVS_STD_GML_V2.1.2_221208.zip) \- HikRobot 海康机器人工业相机客户端 SDK
+  + [rmvl_opt_cam](https://vision.scutbot.cn/files/opt_camera_sdk.tar.xz) \- OPT 奥普特机器视觉相机 SDK
+  + [rmvl_opt_lc](https://vision.scutbot.cn/files/opt_lc_sdk.tar.xz) \- OPT 奥普特机器视觉光源控制器 SDK
 
 + 问题与工单:
-  + [RMVL](https://github.com/RoboMaster-Vision/RMVL/issues) \- 视觉库及其相关模块的一般性问题，以及开发、构建相关问题
+  + [rmvl](https://github.com/cv-rmvl/rmvl/issues) \- 视觉库及其相关模块的一般性问题，以及开发、构建相关问题
 
 + 贡献 ("合并请求 *pull requests*"):
-  + [RMVL](https://github.com/RoboMaster-Vision/RMVL/pulls)
+  + [rmvl](https://github.com/cv-rmvl/rmvl/pulls)
 
 + [贡献指引](How_to_contribute)与[编码规范](https://vision.scutbot.cn/code_style/)

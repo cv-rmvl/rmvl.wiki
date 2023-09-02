@@ -6,8 +6,8 @@
 
 ### 1. 在开始贡献之前，您应该
 
-- 如果您要修复一个错误，请检查该错误是否仍然存在，您可以通过构建最新的[master](https://github.com/RoboMaster-Vision/RMVL)分支来完成。
-- 在您开始处理某个问题的时候，可以在Github的[RMVL问题页面](https://github.com/RoboMaster-Vision/RMVL/issues)上进行搜索，并确保没有人正在处理它。如果出现这种情况，您可以在问题或链接的合并请求中提供支持或建议。
+- 如果您要修复一个错误，请检查该错误是否仍然存在，您可以通过构建最新的[master](https://github.com/cv-rmvl/rmvl)分支来完成。
+- 在您开始处理某个问题的时候，可以在Github的[RMVL问题页面](https://github.com/cv-rmvl/rmvl/issues)上进行搜索，并确保没有人正在处理它。如果出现这种情况，您可以在问题或链接的合并请求中提供支持或建议。
 
 在RMVL Github页面上进行任何操作之前，请确保您的问题所处的位置是正确的。
 
@@ -16,8 +16,8 @@
 #### Fork 简要说明
 
 1. 安装 Git。
-2. 在 Github 上注册。创建您的 RMVL 存储库分支 https://github.com/RoboMaster-Vision/RMVL
-3. 为自己选择一个任务。可以是[Bug](https://github.com/RoboMaster-Vision/RMVL/labels/Bug)或一些新的代码。
+2. 在 Github 上注册。创建您的 RMVL 存储库分支 https://github.com/cv-rmvl/rmvl
+3. 为自己选择一个任务。可以是[Bug](https://github.com/cv-rmvl/rmvl/labels/Bug)或一些新的代码。
 4. 在您的 RMVL 存储库为接下来的工作选择一个基础分支。
 5. 将您的存储库分支克隆到您的计算机上。
 6. 从您选择的基础分支创建一个新的分支 (具有有意义的名称) 。
@@ -42,7 +42,7 @@
 
 ### 4. 测试和合并 PR
 
-1. 您的合并请求将由 RMVL 的 Github Actions (测试状态可在此处检查：https://github.com/opencv/opencv/actions) 自动进行测试。如果有任何构建失败，您应该修复该问题。对于代码上的问题，只需要更改并推送至 Github 即可。**不需要关闭合并请求并打开一个新的！！**
+1. 您的合并请求将由 RMVL 的 Github Actions (测试状态可在此处检查：https://github.com/cv-rmvl/rmvl/actions) 自动进行测试。如果有任何构建失败，您应该修复该问题。对于代码上的问题，只需要更改并推送至 Github 即可。**不需要关闭合并请求并打开一个新的！！**
 2. 一旦所有的构建标志都是绿色的，RMVL 的开发者之一将审查您的代码。审核人可能会要求您修改您的合并请求。请及时对审核人作出回应，否则您的提交可能会被推迟甚至被拒绝。
 
 #### 下面是该过程的流程图：
