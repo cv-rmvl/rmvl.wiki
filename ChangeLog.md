@@ -1,5 +1,38 @@
 # ChangeLog
 
+## version: 1.1.1
+
+*2023-11*
+
+稳定性更新
+
+### 更新内容
+
+**核心功能变更**
+
+[[images/rmvl-modules.png]]
+
+- 删除 `modules/para` 部分，调整参数读取机制 [#34](https://github.com/cv-rmvl/rmvl/pull/34)
+
+**OPC UA 支持**
+
+[[images/opcua.png]]
+
+- 修复 `ObjectType` 的非法访问，并完善单元测试 [#33](https://github.com/cv-rmvl/rmvl/pull/33)
+- 添加 opcua 库的使用说明文档 [#39](https://github.com/cv-rmvl/rmvl/pull/39)
+
+### 贡献者
+
+<details>
+<summary>rmvl (1 contributor)</summary>
+
+```
+git shortlog --no-merges -ns 1.1.0..1.1.1
+    11  zhaoxi
+```
+
+</details>
+
 ## version: 1.1.0
 
 *2023-11*
