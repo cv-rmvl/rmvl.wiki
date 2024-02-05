@@ -1,5 +1,47 @@
 # ChangeLog
 
+## version: 1.2.0
+
+*2024-02*
+
+RMVL master 春节更新
+
+### 更新内容
+
+**核心功能变更**
+
+[[images/rmvl-modules.png]]
+
+- `GyroData` 的数据导出导入改为文本文件 [#38](https://github.com/cv-rmvl/rmvl/issues/38)
+- 新增数值计算模块，包括但不限于函数插值、函数拟合、常微分方程数值解…… [#48](https://github.com/cv-rmvl/rmvl/pull/48), [#54](https://github.com/cv-rmvl/rmvl/pull/54)
+- 解决 SerialPort 的 Bug [#51](https://github.com/cv-rmvl/rmvl/issues/51)
+- 文档更新 [#43](https://github.com/cv-rmvl/rmvl/pull/43)
+
+**硬件设备**
+
+[[images/toolbox.png]]
+
+- 重构相机模块，改为 pImpl 管理 [#46](https://github.com/cv-rmvl/rmvl/pull/46), [#50](https://github.com/cv-rmvl/rmvl/pull/50)
+- 新增 OPT 相机设备二次开发库 [#47](https://github.com/cv-rmvl/rmvl/pull/47)
+
+**OPC UA 支持**
+
+[[images/opcua.png]]
+
+- opcua-2.0，增加视图节点以及无代理的 PubSub，并同步文档 [#37](https://github.com/cv-rmvl/rmvl/issues/37)
+
+### 贡献者
+
+<details>
+<summary>rmvl (1 contributor)</summary>
+
+```
+git shortlog --no-merges -ns 1.1.1..1.2.0
+    41  zhaoxi
+```
+
+</details>
+
 ## version: 1.1.1
 
 *2023-11*
@@ -37,7 +79,7 @@ git shortlog --no-merges -ns 1.1.0..1.1.1
 
 *2023-11*
 
-RMVL master 秋季更新已发布
+RMVL master 秋季更新
 
 ### 更新内容
 
@@ -84,7 +126,7 @@ git shortlog --no-merges -ns 1.0.0..1.1.0
 
 *2023-08*
 
-RMVL master 2023赛季全国赛更新已发布
+RMVL master 2023赛季RMUC
 
 ### 贡献者
 
