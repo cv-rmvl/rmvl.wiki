@@ -1,64 +1,66 @@
-## 如何贡献给 RMVL
+# How to contribute to RMVL
 
-作为一名 RoboMaster 赛事的队员，无论您是否还处于参赛期，无论您是否是视觉组的队员，我们都非常欢迎并且希望您能贡献一些您独立思考过的代码。为了简化每个人的开发，RMVL 所有的错误修复、新功能、新教程等都应该通过 Github 的合并请求 (pull request) 机制提交。
+As a person working in the robotics industry, or a RoboMaster team member, whether you are still in the competition or not, whether you are a member of the Vision team or not, we welcome and hope that you will contribute some code that you have thought about independently. All the bug fixes, new functionality, new tutorials etc. should be submitted via the GitHub's mechanism of pull requests.
 
-如果您不了解合并请求机制，不用担心，后文会详细提及。
+If you are not familiar with the mechanism - do not worry, it's very simple. Keep reading.
 
-### 1. 在开始贡献之前，您应该
+## 1. Before you start contributing you should
 
-- 如果您要修复一个错误，请检查该错误是否仍然存在，您可以通过构建最新的[master](https://github.com/cv-rmvl/rmvl)分支来完成。
-- 在您开始处理某个问题的时候，可以在Github的[RMVL问题页面](https://github.com/cv-rmvl/rmvl/issues)上进行搜索，并确保没有人正在处理它。如果出现这种情况，您可以在问题或链接的合并请求中提供支持或建议。
+- Make sure you agree to contribute your code under RMVL (Apache 2.0) license.
+- If you are submitting a new algorithm implementation, do a quick search over internet to see whether the algorithm is patented or not.
+- If you are going to fix a bug, check that it still exists.
+- Make sure that nobody beat you into fixing or reporting the issue by doing a search on the Github [RMVL issues page](https://github.com/cv-rmvl/rmvl/issues), and making sure that there isn't someone working on it. In the latter case you might provide support or suggestion in the issue or in the linked pull request.
 
-在RMVL Github页面上进行任何操作之前，请确保您的问题所处的位置是正确的。
+Before you open up anything on the RMVL GitHub page, be sure that you are at the right place with your problem.
 
-### 2. 代码贡献的 Fork 和合并请求 (PR) 模型
+## 2. "Fork & Pull Request model" for code contribution
 
-#### Fork 简要说明
+### The instruction in brief
 
-1. 安装 Git。
-2. 在 Github 上注册。创建您的 RMVL 存储库分支 https://github.com/cv-rmvl/rmvl
-3. 为自己选择一个任务。可以是[Bug](https://github.com/cv-rmvl/rmvl/labels/Bug)或一些新的代码。
-4. 在您的 RMVL 存储库为接下来的工作选择一个基础分支。
-5. 将您的存储库分支克隆到您的计算机上。
-6. 从您选择的基础分支创建一个新的分支 (具有有意义的名称) 。
-7. 遵循我们的[编码规范]()修改、添加代码。
-8. 在本地运行测试用例：
-   + 开启测试：`cmake -DBUILD_TESTS=ON ..`
-   + 从构建目录执行每个测试二进制文件，可直接使用、运行 `ctest` 命令行测试工具进行测试
-9. 当您完成后，将您的分支推送到您的 Github 分支；然后从您的分支创建一个合并请求到基础分支。
+1. Install Git。
+2. Register at GitHub. Create your fork of RMVL repository https://github.com/cv-rmvl/rmvl .
+3. Choose a task for yourself. It could be a [bugfix](https://github.com/cv-rmvl/rmvl/labels/Bug) or some new code.
+4. Choose a base branch for your work.
+5. Clone your fork to your computer.
+6. Create a new branch (with a meaningful name) from the base branch you chose.
+7. Modify/add the code following our [coding style guide](https://vision.scutbot.cn/code_style/).
+8. Run test suite locally:
+   + enable testing: `cmake -D BUILD_TESTS=ON ..`
+   + execute each test binary from the build directory, You can directly use and run the `ctest` command line test tool for testing
+9. When you are done, push your branch to your GitHub fork; then create a pull request from your branch to the base branch.
 
-### 3. 提交良好的 PR
+## 3. Making a good pull request
 
-遵循以下准则可以增加接受您的合并请求的可能性：
+Following these guidelines will increase the likelihood of your pull request being accepted:
 
-1. 在将您的PR推送到存储库之前，请确保它在您的本地系统上构建完全正常。
-2. 添加足够的信息，例如有意义的标题，您进行提交的原因以及如果为此 PR 打开一个问题页面的链接。
-3. 将您的PR限定在一个问题范围内。在提交之前，请确保差异不包含无关的更改。如果要涵盖多个问题，请将更改分别作为单独的合并请求提交。
-4. 如果您添加了新的功能，应更新、创建相关文档，并为其添加测试到测试用例，RMVL 采用 GoogleTest 作为单元测试工具。
-5. 尽量避免包含 “提交-仅修复先前提交中的错误” 的提交。如果有这些提交，请在提交之前合并这些修复到它们应该属于的提交中。
-6. 确保选择正确的基础分支，并遵循[编码规范](https://vision.scutbot.cn/code_style/)为您的代码编写。
-7. 确保为新功能添加测试或添加可重现已修复错误的测试，并与相关测试数据一起进行测试。如果某些现有媒体文件适用，请不要添加额外的图像或视频。
-8. 如果您提出的优化建议或补丁可能会影响部分功能的性能，请确保添加性能测试，RMVL 采用 Benchmark 作为性能测试工具。
+1. Before pushing your PR to the repository, make sure that it builds perfectly fine on your local system.
+2. Add enough information, like a meaningful title, the reason why you made the commit and a link to the issue page if you opened one for this PR.
+3. Scope your PR to one issue. Before submitting, make sure the diff contains no unrelated changes. If you want to cover more than one issue, submit your changes for each as separate pull requests.
+4. If you have added new functionality, you should update/create the relevant documentation, as well as add tests for it to the test suite. By the way, RMVL use GoogleTest for unit test.
+5. Try not to include "oops" commits - ones that just fix an error in the previous commit. If you have those, then before submitting `squash` those fixes directly into the commits where they belong.
+6. Make sure to choose the right base branch and to follow the [coding style guide](https://vision.scutbot.cn/code_style/) for your code.
+7. Make sure to add tests for new functionality or test that reproduces fixed bug with related test data. Please do not add extra images or videos, if some of existing media files are suitable.
+8. Make sure to add performance tests, if you propose optimization or the patch could affect performance of major functionality. RMVL use Benchmark as a performance test tool.
 
-### 4. 测试和合并 PR
+## 4. Testing and merging pull requests
 
-1. 您的合并请求将由 RMVL 的 Github Actions (测试状态可在此处检查：https://github.com/cv-rmvl/rmvl/actions) 自动进行测试。如果有任何构建失败，您应该修复该问题。对于代码上的问题，只需要更改并推送至 Github 即可。**不需要关闭合并请求并打开一个新的！！**
-2. 一旦所有的构建标志都是绿色的，RMVL 的开发者之一将审查您的代码。审核人可能会要求您修改您的合并请求。请及时对审核人作出回应，否则您的提交可能会被推迟甚至被拒绝。
+1. Your pull request will be automatically tested by RMVL Github Actions (testing status can be checked here: https://github.com/cv-rmvl/rmvl/actions). If any builders have failed, you should fix the issue. If you want to rerun builders, for Github Action, there is a button in the upper right corner of the status page. If you submit a wrong code, you just push changes to your branch on GitHub. **No need to close pull request and open a new one!**
+2. Once all the builders are "green", one of RMVL developers will review your code. Reviewer could ask you to modify your pull request. Please provide timely response for reviewers, otherwise your submission could be postponed or even rejected.
 
-#### 下面是该过程的流程图：
+### Here is the flow-chart of the process:
 
 [[images/rmvl-pr-flow.png]]
 
-### 5. 最后一步
+## 5. Happy End
 
-1. 一旦审核人员对合并请求满意，将会给您的合并请求进行评审通过，这表明 RMVL 维护人员可以合并您的合并请求。
-2. 最后，但同样重要，确保您被认可。我们尽量记住所有的贡献，并将主要贡献列在[[ChangeLog]]和发布公告中，但我们可能会忘记这一点。请不要犹豫提醒我们，我们将相应更新 ChangeLog。
+1. Once the reviewer is satisfied with the pull request, your PR will be reviewed for approval, which indicates that the RMVL maintenance staff can merge your PR.
+2. Last but not least, make sure you got credits. We try to memorize all the contributions and list major ones in the [[ChangeLog]] and release announcements, but we may forget to do that, unintentionally. Please, do not hesitate to remind us, and we will update the ChangeLog accordingly.
 
 
 
-## 写在后面
+# Happy End
 
-本文给其他人员向 RMVL 贡献代码提供了一个详细的指南，当然本文的内容也需要逐步被修订、完善。若本文有描述欠妥的内容，请及时向RoboMaster视觉开源社区成员反馈。
+This document provide a detailed guide for developers to contribute to RMVL. Of course, the content of this document also needs to be gradually revised and improved. If anything in this article is not properly described, please provide feedback to members of the cv-rmvl organization.
 
 
 

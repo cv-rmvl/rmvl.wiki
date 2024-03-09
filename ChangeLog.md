@@ -1,5 +1,51 @@
 # ChangeLog
 
+## version: 1.2.1
+
+*2024-03*
+
+RMVL master 3月稳定性更新
+
+### 更新内容
+
+**核心功能变更**
+
+[[images/rmvl-modules.png]]
+
+- 完善 CMake 阶段的语言特性测试 [#59](https://github.com/cv-rmvl/rmvl/pull/59)
+- 以 GCC 7 作为 RMVL 支持的最低标准 [#60](https://github.com/cv-rmvl/rmvl/pull/60)
+
+**OPC UA 支持**
+
+[[images/opcua.png]]
+
+- 解决 `C/S` 以及 `Pub/Sub` 的所有内存泄漏问题，缩短因初始化配置导致的通信延迟 [#56](https://github.com/cv-rmvl/rmvl/pull/56)
+- 添加服务器与客户端的例程 [#61](https://github.com/cv-rmvl/rmvl/pull/61)
+
+**硬件设备**
+
+[[images/toolbox.png]]
+
+- HikCamera 修复触发功能 [#57](https://github.com/cv-rmvl/rmvl/pull/57)
+
+**RoboMaster 自瞄**
+
+- 重力补偿模块考虑空气阻力 [#55](https://github.com/cv-rmvl/rmvl/pull/55)
+
+以及其他更新
+
+### 贡献者
+
+<details>
+<summary>rmvl (1 contributor)</summary>
+
+```
+git shortlog --no-merges -ns 1.2.0..1.2.1
+    13  zhaoxi
+```
+
+</details>
+
 ## version: 1.2.0
 
 *2024-02*
@@ -33,11 +79,12 @@ RMVL master 春节更新
 ### 贡献者
 
 <details>
-<summary>rmvl (1 contributor)</summary>
+<summary>rmvl (2 contributors)</summary>
 
 ```
 git shortlog --no-merges -ns 1.1.1..1.2.0
-    41  zhaoxi
+    40  zhaoxi
+     1  zkkkk1
 ```
 
 </details>
