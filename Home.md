@@ -4,8 +4,8 @@
 
 + :books: [用户手册](https://cv-rmvl.github.io):
 
-  + 开发中: [master](https://cv-rmvl.github.io/master)
-  + 最新发布: [1.2.1](https://cv-rmvl.github.io/1.2.1)
+  + 开发中: [2.x](https://cv-rmvl.github.io/docs/2.x), [master](https://cv-rmvl.github.io/docs/master)
+  + 最新发布: [1.3.0](https://cv-rmvl.github.io/docs/1.3.0)
 
 + :hammer_and_wrench: [更新日志](ChangeLog) \- RMVL 每个版本的亮点
 

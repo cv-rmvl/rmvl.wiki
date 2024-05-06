@@ -1,5 +1,59 @@
 # ChangeLog
 
+## version: 1.3.0
+
+*2024-05*
+
+RMVL master 五一假期更新
+
+### 更新内容
+
+**核心功能变更**
+
+[[images/rmvl-modules.png]]
+
+- 移除 para 的命名空间别名 [#63](https://github.com/cv-rmvl/rmvl/pull/63)
+- CMake 功能更新
+  - 导出功能优化 [#64](https://github.com/cv-rmvl/rmvl/pull/64), [#78](https://github.com/cv-rmvl/rmvl/pull/78)
+  - 开发中提示相关内容优化 [#74](https://github.com/cv-rmvl/rmvl/pull/74), [#86](https://github.com/cv-rmvl/rmvl/pull/86)
+- 增加扩展卡尔曼滤波模块 [#80](https://github.com/cv-rmvl/rmvl/issues/80)
+- 数值计算优化与新功能
+  - 修改曲线拟合构建法方程的错误写法 [#66](https://github.com/cv-rmvl/rmvl/pull/66)
+  - 添加最优化工具库 [#84](https://github.com/cv-rmvl/rmvl/issues/84)
+- 合并 `core` 和 `rmath` 模块 [#82](https://github.com/cv-rmvl/rmvl/issues/82)
+- 文档更新 [#65](https://github.com/cv-rmvl/rmvl/pull/65), [#69](https://github.com/cv-rmvl/rmvl/pull/69), [#71](https://github.com/cv-rmvl/rmvl/pull/71), [#76](https://github.com/cv-rmvl/rmvl/pull/76), [#77](https://github.com/cv-rmvl/rmvl/pull/77)
+
+**OPC UA 支持**
+
+[[images/opcua.png]]
+
+- 服务器支持修改名称，并完善例程 [#67](https://github.com/cv-rmvl/rmvl/pull/67)
+- 添加自定义命名空间 [#72](https://github.com/cv-rmvl/rmvl/pull/72)
+- 兼容 v1.14.0 的 open62541 [#87](https://github.com/cv-rmvl/rmvl/pull/87)
+
+**扩展功能变更**
+
+[[images/rmvl-extra.png]]
+
+- 数据组件
+  - 为 tracker 模块设计新的 update 接口 [#68](https://github.com/cv-rmvl/rmvl/pull/68)
+  - 移除 PlanarTracker 距离滤波的队列，使用单观测量 [#70](https://github.com/cv-rmvl/rmvl/pull/70)
+  - 修改所有卡尔曼滤波器中初始化的误差协方差矩阵 [#73](https://github.com/cv-rmvl/rmvl/pull/73)
+  - 移除 GyroTracker 不必要的滤波 [#75](https://github.com/cv-rmvl/rmvl/pull/75)
+  - 增加原型设计模式，即增加 `clone` 方法 [#10](https://github.com/cv-rmvl/rmvl/issues/10)
+
+### 贡献者
+
+<details>
+<summary>rmvl (1 contributor)</summary>
+
+```
+git shortlog --no-merges -ns 1.2.1..1.3.0
+    30  zhaoxi
+```
+
+</details>
+
 ## version: 1.2.1
 
 *2024-03*
@@ -28,9 +82,12 @@ RMVL master 3月稳定性更新
 
 - HikCamera 修复触发功能 [#57](https://github.com/cv-rmvl/rmvl/pull/57)
 
-**RoboMaster 自瞄**
+**扩展功能变更**
 
-- 重力补偿模块考虑空气阻力 [#55](https://github.com/cv-rmvl/rmvl/pull/55)
+[[images/rmvl-extra.png]]
+
+- RoboMaster 自瞄
+  - 重力补偿模块考虑空气阻力 [#55](https://github.com/cv-rmvl/rmvl/pull/55)
 
 以及其他更新
 

@@ -58,7 +58,7 @@ Following these guidelines will increase the likelihood of your pull request bei
 
 
 
-# Happy End
+# Final Remarks
 
 This document provide a detailed guide for developers to contribute to RMVL. Of course, the content of this document also needs to be gradually revised and improved. If anything in this article is not properly described, please provide feedback to members of the cv-rmvl organization.
 

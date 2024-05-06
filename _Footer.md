@@ -1,1 +1,1 @@
-© Copyright 2023, RoboMaster Vision Community
+© Copyright 2024, RMVL Community
