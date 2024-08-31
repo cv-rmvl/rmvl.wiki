@@ -1,5 +1,131 @@
 # ChangeLog
 
+## version: 2.0.0
+
+*2024-08*
+
+RMVL 2.x 暑期更新
+
+### 主题
+
+- 多语言、跨平台、低耦合、高兼容
+
+### 更新内容
+
+**主要功能**
+
+[[images/rmvl-modules.png]]
+
+- `core` 模块与 OpenCV 解耦 [#36](https://github.com/cv-rmvl/rmvl/issues/36)
+- CMake 功能更新
+  - 修改第三方模块 find_package 在 RMVLConfig.cmake 文件中的使用 [#118](https://github.com/cv-rmvl/rmvl/pull/118)
+- 增设 `algorithm` 模块，将原先 `core` 模块中可能依赖 OpenCV 的部分迁移至此处，但也同样设置为非强制依赖 OpenCV [#134](https://github.com/cv-rmvl/rmvl/pull/134), [#143](https://github.com/cv-rmvl/rmvl/pull/143)
+  - 增加数字信号处理支持 [#83](https://github.com/cv-rmvl/rmvl/issues/83)
+
+- 文档更新 [#145](https://github.com/cv-rmvl/rmvl/pull/145), [#150](https://github.com/cv-rmvl/rmvl/pull/150), [#153](https://github.com/cv-rmvl/rmvl/pull/153)
+
+**平台支持**
+
+[[images/rmvl-platform.png]]
+
+- Windows 支持更新 [#115](https://github.com/cv-rmvl/rmvl/pull/115)
+- 安装目录对 `MSVC` 特化 [#116](https://github.com/cv-rmvl/rmvl/pull/116)
+
+**语言及 IDL 支持**
+
+[[images/rmvl-language.png]]
+
+- RMVL Paramters 接口定义相关
+  - 取消对 OpenCV 的强依赖，并添加无依赖情况下的参数类头文件以及对应安装规则 [#128](https://github.com/cv-rmvl/rmvl/pull/128)
+- 增加 Python 支持
+  - `core`、`algorithm`、`light` 模块 [#141](https://github.com/cv-rmvl/rmvl/issues/141), [#144](https://github.com/cv-rmvl/rmvl/pull/144), [#146](https://github.com/cv-rmvl/rmvl/pull/146), [#147](https://github.com/cv-rmvl/rmvl/pull/147)
+  - `camera` 模块以及参数模块 [#149](https://github.com/cv-rmvl/rmvl/pull/149), [#151](https://github.com/cv-rmvl/rmvl/pull/151)
+
+**OPC UA 支持**
+
+[[images/rmvl-opcua.png]]
+
+- 调整元数据字段创建方式 [#152](https://github.com/cv-rmvl/rmvl/pull/152)
+
+### 贡献者
+
+<details>
+<summary>rmvl (2 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 1.4.0..2.0.0
+    23  zhaoxi
+     5  Cccolt
+```
+
+</details>
+
+## version: 1.4.0
+
+*2024-08*
+
+RMVL master 暑期更新
+
+### 更新内容
+
+**主要功能**
+
+[[images/rmvl-modules.png]]
+
+- CMake 功能更新
+  - 安装时自动包含相关的宏与函数 [#130](https://github.com/cv-rmvl/rmvl/pull/130)
+  - 统一添加模块和测试的添加第三方依赖的标志 `EXTERNAL` [#137](https://github.com/cv-rmvl/rmvl/pull/137)
+- 数值计算优化与新功能
+  - 添加有约束多维最优化、非线性最小二乘求解 [#90](https://github.com/cv-rmvl/rmvl/issues/90)
+- 支持 CUDA、TensorRT 和 OpenVINO 选择的新 ort 多态部署库 [#96](https://github.com/cv-rmvl/rmvl/pull/96)
+- 文档更新 [#103](https://github.com/cv-rmvl/rmvl/pull/103), [#148](https://github.com/cv-rmvl/rmvl/pull/148)
+- 移动熵权法求解器的位置 [#135](https://github.com/cv-rmvl/rmvl/pull/135)
+
+**语言及 IDL 支持**
+
+[[images/rmvl-language.png]]
+
+- RMVL Paramters 接口定义相关
+  - `*.para` 支持自定义枚举类型 [#99](https://github.com/cv-rmvl/rmvl/pull/99)
+  - 新的成员函数支持与更名 [#139](https://github.com/cv-rmvl/rmvl/pull/139)
+
+**OPC UA 支持**
+
+[[images/rmvl-opcua.png]]
+
+- 简化使用相关
+  - 地址空间模型相关类优化 [#91](https://github.com/cv-rmvl/rmvl/pull/91), [#101](https://github.com/cv-rmvl/rmvl/pull/101)
+  - 服务器对象释放资源时会停止并自动阻塞线程 [#98](https://github.com/cv-rmvl/rmvl/pull/98)
+  - `rm::Argument` 设计为聚合类 [#100](https://github.com/cv-rmvl/rmvl/issues/100)
+- 新的包装、地址空间抽象
+  - 提供 `UA_NodeId` 的进一步包装 `rm::NodeId` [#92](https://github.com/cv-rmvl/rmvl/pull/92)
+  - 提供 `UA_TYPES_<xxx>` 的抽象，即 `rm::DataType` [#132](https://github.com/cv-rmvl/rmvl/pull/132)
+- 支持自定义日志等级输出 [#95](https://github.com/cv-rmvl/rmvl/pull/95), [#113](https://github.com/cv-rmvl/rmvl/pull/113)
+- 添加不占有所有权的 ServerView 和 ClientView [#102](https://github.com/cv-rmvl/rmvl/pull/102), [#124](https://github.com/cv-rmvl/rmvl/pull/124)
+- 客户端支持移除监视项 [#127](https://github.com/cv-rmvl/rmvl/pull/127) 
+
+**扩展功能**
+
+[[images/rmvl-extra.png]]
+
+- 修复 gyro_compensator 模块中子弹飞行时间错误的 Bug [#97](https://github.com/cv-rmvl/rmvl/pull/97)
+- 移除 types 的位域 [#129](https://github.com/cv-rmvl/rmvl/pull/129)
+- 完善原型模式 [#142](https://github.com/cv-rmvl/rmvl/pull/142)
+
+### 贡献者
+
+<details>
+<summary>rmvl (3 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 1.3.0..1.4.0
+    29  zhaoxi
+     3  Cccolt
+     1  flynn
+```
+
+</details>
+
 ## version: 1.3.0
 
 *2024-05*
@@ -8,7 +134,7 @@ RMVL master 五一假期更新
 
 ### 更新内容
 
-**核心功能变更**
+**主要功能**
 
 [[images/rmvl-modules.png]]
 
@@ -25,13 +151,13 @@ RMVL master 五一假期更新
 
 **OPC UA 支持**
 
-[[images/opcua.png]]
+[[images/rmvl-opcua.png]]
 
 - 服务器支持修改名称，并完善例程 [#67](https://github.com/cv-rmvl/rmvl/pull/67)
 - 添加自定义命名空间 [#72](https://github.com/cv-rmvl/rmvl/pull/72)
 - 兼容 v1.14.0 的 open62541 [#87](https://github.com/cv-rmvl/rmvl/pull/87)
 
-**扩展功能变更**
+**扩展功能**
 
 [[images/rmvl-extra.png]]
 
@@ -62,7 +188,7 @@ RMVL master 3月稳定性更新
 
 ### 更新内容
 
-**核心功能变更**
+**主要功能**
 
 [[images/rmvl-modules.png]]
 
@@ -71,18 +197,18 @@ RMVL master 3月稳定性更新
 
 **OPC UA 支持**
 
-[[images/opcua.png]]
+[[images/rmvl-opcua.png]]
 
 - 解决 `C/S` 以及 `Pub/Sub` 的所有内存泄漏问题，缩短因初始化配置导致的通信延迟 [#56](https://github.com/cv-rmvl/rmvl/pull/56)
 - 添加服务器与客户端的例程 [#61](https://github.com/cv-rmvl/rmvl/pull/61)
 
 **硬件设备**
 
-[[images/toolbox.png]]
+[[images/rmvl-hardware.png]]
 
 - HikCamera 修复触发功能 [#57](https://github.com/cv-rmvl/rmvl/pull/57)
 
-**扩展功能变更**
+**扩展功能**
 
 [[images/rmvl-extra.png]]
 
@@ -111,7 +237,7 @@ RMVL master 春节更新
 
 ### 更新内容
 
-**核心功能变更**
+**主要功能**
 
 [[images/rmvl-modules.png]]
 
@@ -122,14 +248,14 @@ RMVL master 春节更新
 
 **硬件设备**
 
-[[images/toolbox.png]]
+[[images/rmvl-hardware.png]]
 
 - 重构相机模块，改为 pImpl 管理 [#46](https://github.com/cv-rmvl/rmvl/pull/46), [#50](https://github.com/cv-rmvl/rmvl/pull/50)
 - 新增 OPT 相机设备二次开发库 [#47](https://github.com/cv-rmvl/rmvl/pull/47)
 
 **OPC UA 支持**
 
-[[images/opcua.png]]
+[[images/rmvl-opcua.png]]
 
 - opcua-2.0，增加视图节点以及无代理的 PubSub，并同步文档 [#37](https://github.com/cv-rmvl/rmvl/issues/37)
 
@@ -154,7 +280,7 @@ git shortlog --no-merges -ns 1.1.1..1.2.0
 
 ### 更新内容
 
-**核心功能变更**
+**主要功能**
 
 [[images/rmvl-modules.png]]
 
@@ -162,7 +288,7 @@ git shortlog --no-merges -ns 1.1.1..1.2.0
 
 **OPC UA 支持**
 
-[[images/opcua.png]]
+[[images/rmvl-opcua.png]]
 
 - 修复 `ObjectType` 的非法访问，并完善单元测试 [#33](https://github.com/cv-rmvl/rmvl/pull/33)
 - 添加 opcua 库的使用说明文档 [#39](https://github.com/cv-rmvl/rmvl/pull/39)
@@ -187,30 +313,36 @@ RMVL master 秋季更新
 
 ### 更新内容
 
-**核心功能变更**
+**主要功能**
 
 [[images/rmvl-modules.png]]
 
 - 架构更新
-  - `autoaim` / `extra` 重命名 [#12](https://github.com/cv-rmvl/rmvl/pull/12)
+  - `autoaim` 重命名为 `extra` [#12](https://github.com/cv-rmvl/rmvl/pull/12)
 
 - 文档更新 [#2](https://github.com/cv-rmvl/rmvl/pull/2) [#4](https://github.com/cv-rmvl/rmvl/pull/4) [#15](https://github.com/cv-rmvl/rmvl/pull/15) [#16](https://github.com/cv-rmvl/rmvl/pull/16) [#17](https://github.com/cv-rmvl/rmvl/pull/17) [#22](https://github.com/cv-rmvl/rmvl/pull/22)
-- 为数据组件添加指向常量的共享指针别名 [#9](https://github.com/cv-rmvl/rmvl/pull/9)
-- 增加视觉标签 `AprilTag` 识别模块 [#11](https://github.com/cv-rmvl/rmvl/pull/11) [#19](https://github.com/cv-rmvl/rmvl/pull/19)
+
 - 新版定时模块 `Timer` [#23](https://github.com/cv-rmvl/rmvl/pull/23)
 - 删除不被使用的文件 [#31](https://github.com/cv-rmvl/rmvl/pull/31)
 
 **硬件设备**
 
-[[images/toolbox.png]]
+[[images/rmvl-hardware.png]]
 
 - 新增光源控制器二次开发库 `light` [#18](https://github.com/cv-rmvl/rmvl/pull/18)
 
 **OPC UA 支持**
 
-[[images/opcua.png]]
+[[images/rmvl-opcua.png]]
 
 - 基于 open62541 的 OPC UA 支持库 [#27](https://github.com/cv-rmvl/rmvl/pull/27) [#30](https://github.com/cv-rmvl/rmvl/pull/30)
+
+**扩展功能**
+
+[[images/rmvl-extra.png]]
+
+- 为数据组件添加指向常量的共享指针别名 [#9](https://github.com/cv-rmvl/rmvl/pull/9)
+- 增加视觉标签 `AprilTag` 识别模块 [#11](https://github.com/cv-rmvl/rmvl/pull/11) [#19](https://github.com/cv-rmvl/rmvl/pull/19)
 
 以及其他更新
 

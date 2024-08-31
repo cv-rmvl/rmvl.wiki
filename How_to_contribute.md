@@ -23,7 +23,7 @@ Before you open up anything on the RMVL GitHub page, be sure that you are at the
 4. Choose a base branch for your work.
 5. Clone your fork to your computer.
 6. Create a new branch (with a meaningful name) from the base branch you chose.
-7. Modify/add the code following our [coding style guide](https://vision.scutbot.cn/code_style/).
+7. Modify/add the code following our [[coding style guide|code_style]].
 8. Run test suite locally:
    + enable testing: `cmake -D BUILD_TESTS=ON ..`
    + execute each test binary from the build directory, You can directly use and run the `ctest` command line test tool for testing
@@ -38,7 +38,7 @@ Following these guidelines will increase the likelihood of your pull request bei
 3. Scope your PR to one issue. Before submitting, make sure the diff contains no unrelated changes. If you want to cover more than one issue, submit your changes for each as separate pull requests.
 4. If you have added new functionality, you should update/create the relevant documentation, as well as add tests for it to the test suite. By the way, RMVL use GoogleTest for unit test.
 5. Try not to include "oops" commits - ones that just fix an error in the previous commit. If you have those, then before submitting `squash` those fixes directly into the commits where they belong.
-6. Make sure to choose the right base branch and to follow the [coding style guide](https://vision.scutbot.cn/code_style/) for your code.
+6. Make sure to choose the right base branch and to follow the [[coding style guide|code_style]] for your code.
 7. Make sure to add tests for new functionality or test that reproduces fixed bug with related test data. Please do not add extra images or videos, if some of existing media files are suitable.
 8. Make sure to add performance tests, if you propose optimization or the patch could affect performance of major functionality. RMVL use Benchmark as a performance test tool.
 

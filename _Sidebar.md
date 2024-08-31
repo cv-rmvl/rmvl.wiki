@@ -1,4 +1,4 @@
 - [[主页面|Home]]
   - [[用户手册|https://cv-rmvl.github.io]]
   - [[更新日志|ChangeLog]]
-  - [[贡献指引|How_to_contribute]]
+  - [[贡献指引|How_to_contribute]] 与 [[编码规范|code_style]]
