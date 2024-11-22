@@ -1,5 +1,109 @@
 # ChangeLog
 
+## version: 2.1.0
+
+*2024-11*
+
+RMVL 2.x 秋季更新
+
+### 更新内容
+
+**主要功能**
+
+[[images/rmvl-modules.png]]
+
+- `algorithm` 算法模块更新
+  - 增加 Munkres 多目标匹配求解器 [#163](https://github.com/cv-rmvl/rmvl/pull/163)
+  - 新增 Levenberg-Marquardt 最优化算法，并添加 Robust 核函数支持 [#167](https://github.com/cv-rmvl/rmvl/pull/167), [#169](https://github.com/cv-rmvl/rmvl/pull/169), [#189](https://github.com/cv-rmvl/rmvl/pull/189)
+- 数据 IO 与通信更新 `(core)`
+  - 进程间通信支持 [#168](https://github.com/cv-rmvl/rmvl/pull/168)
+  - 串口库增加数据读取的阻塞与非阻塞模式，并增加不含头尾帧的数据 IO 接口 [#194](https://github.com/cv-rmvl/rmvl/pull/194)
+- 单元测试、性能基准测试相关错误修复 [#166](https://github.com/cv-rmvl/rmvl/pull/166)
+- 文档更新 [#170](https://github.com/cv-rmvl/rmvl/pull/170), [#190](https://github.com/cv-rmvl/rmvl/pull/190), [#196](https://github.com/cv-rmvl/rmvl/pull/196)
+
+**语言及 IDL 支持**
+
+[[images/rmvl-language.png]]
+
+- 增加 pybind11 的自动依赖检测，现可直接从 Github 下载缺少的 pybind11 [#165](https://github.com/cv-rmvl/rmvl/pull/165)
+- 与 Python 文档生成相关的部分错误修复 [#164](https://github.com/cv-rmvl/rmvl/pull/164)
+- 增加对 Python 3.8 版本的支持 [#172](https://github.com/cv-rmvl/rmvl/pull/172)
+- 扩展模块增加 Python 支持（包括 `feature`、`combo`、`tracker`、`group` 和 `detector`），尤其是多态相关的支持 [#192](https://github.com/cv-rmvl/rmvl/pull/192)
+
+**OPC UA 支持**
+
+[[images/rmvl-opcua.png]]
+
+- 分别为客户端和服务端增加循环定时器 [#171](https://github.com/cv-rmvl/rmvl/pull/171)
+
+**硬件设备**
+
+[[images/rmvl-hardware.png]]
+
+- 增加大恒图像工业相机库 [#174](https://github.com/cv-rmvl/rmvl/pull/174), [#178](https://github.com/cv-rmvl/rmvl/pull/178), [#184](https://github.com/cv-rmvl/rmvl/pull/184)
+- 海康工业相机库增加 GigE 相机支持 [#193](https://github.com/cv-rmvl/rmvl/pull/193)
+
+### 贡献者
+
+<details>
+<summary>rmvl (2 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 2.0.0..2.1.0
+    41  zhaoxi
+     1  drawal
+```
+
+</details>
+
+## version: 1.5.0
+
+*2024-11*
+
+RMVL 1.x 秋季更新，下文提到的错误修复、优化和其他新功能已移植到 RMVL 2.1.0
+
+这是 RMVL 1.x 系列的最后一个小版本，我们将在未来减少对 RMVL 1.x 的更新，后续基于此版本的改进将以补丁的形式发布。
+
+### 更新内容
+
+**主要功能**
+
+[[images/rmvl-modules.png]]
+
+- 算法相关内容更新
+  - 并查集接口简化 [#183](https://github.com/cv-rmvl/rmvl/pull/183)
+  - 单通道图二值化错误修复 [#186](https://github.com/cv-rmvl/rmvl/pull/186)
+- 修复串口库数据读取的类型错误 [#194](https://github.com/cv-rmvl/rmvl/pull/194)
+- 文档更新 [#191](https://github.com/cv-rmvl/rmvl/pull/191)
+
+**OPC UA 支持**
+
+[[images/rmvl-opcua.png]]
+
+- 简化 OPC UA 模块变量节点的构造 [#156](https://github.com/cv-rmvl/rmvl/issues/156)
+- 方法、监视等内容支持参数、返回值类型固定的任意可调用对象，包括 `std::function`、Lambda 表达式、函数指针、自定义函数对象，而非原来单一的函数指针 [#157](https://github.com/cv-rmvl/rmvl/issues/157)
+
+**扩展功能**
+
+[[images/rmvl-extra.png]]
+
+- 数据组件相关
+  - 简化数据组件成员函数名 [#177](https://github.com/cv-rmvl/rmvl/pull/177), [#180](https://github.com/cv-rmvl/rmvl/pull/180), [#188](https://github.com/cv-rmvl/rmvl/pull/188)
+  - `tracker` 模块增加 `invalid` 虚拟函数接口 [#187](https://github.com/cv-rmvl/rmvl/pull/187)
+- 识别模块图像传入接口改为 `const`，并同步所有派生识别模块 [#182](https://github.com/cv-rmvl/rmvl/pull/182)
+
+### 贡献者
+
+<details>
+<summary>rmvl (1 contributor)</summary>
+
+```
+git shortlog --no-merges -ns 1.4.0..1.5.0
+    13  zhaoxi
+```
+
+</details>
+
 ## version: 2.0.0
 
 *2024-08*

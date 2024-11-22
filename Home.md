@@ -4,8 +4,8 @@
 
 + :books: [用户手册](https://cv-rmvl.github.io):
 
-  + 开发中: [2.x](https://cv-rmvl.github.io/docs/2.x), [master](https://cv-rmvl.github.io/docs/master)
-  + 最新发布: [2.0.0](https://cv-rmvl.github.io/docs/2.0.0), [1.4.0](https://cv-rmvl.github.io/docs/1.4.0)
+  + 开发中: [2.x](https://cv-rmvl.github.io/docs/2.x), [1.x](https://cv-rmvl.github.io/docs/1.x)
+  + 最新发布: [2.1.0](https://cv-rmvl.github.io/docs/2.1.0), [1.5.0](https://cv-rmvl.github.io/docs/1.5.0)
 
 + :hammer_and_wrench: [更新日志](ChangeLog) \- RMVL 每个发行版的更新内容
 
