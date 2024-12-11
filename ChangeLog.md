@@ -1,10 +1,103 @@
 # ChangeLog
 
+## version: 2.2.0
+
+*2025-02*
+
+RMVL 2.x 春节更新
+
+### 更新内容
+
+**主要功能**
+
+[[images/rmvl-modules.png]]
+
+- `algorithm` 算法模块
+  - 数值计算与优化算法的性能优化 [#207](https://github.com/cv-rmvl/rmvl/pull/207)
+  - 新的 `rm::FuncNds` 函数 [#213](https://github.com/cv-rmvl/rmvl/issues/213), [#215](https://github.com/cv-rmvl/rmvl/pull/215)
+
+**OPC UA 支持**
+
+[[images/rmvl-opcua.png]]
+
+- 增加数据源变量类型，并同步相关类的支持 [#203](https://github.com/cv-rmvl/rmvl/pull/203), [#206](https://github.com/cv-rmvl/rmvl/pull/206)
+- 简化事件、方法回调 [#204](https://github.com/cv-rmvl/rmvl/pull/204), [#205](https://github.com/cv-rmvl/rmvl/pull/205), [#216](https://github.com/cv-rmvl/rmvl/pull/216)
+
+**扩展功能**
+
+[[images/rmvl-extra.png]]
+
+- 基于字符串的新的运行时状态类型系统 `StateInfo` ，用于替换原有的 `RMStatus` [#208](https://github.com/cv-rmvl/rmvl/issues/208), [#209](https://github.com/cv-rmvl/rmvl/pull/209), [#210](https://github.com/cv-rmvl/rmvl/pull/210), [#212](https://github.com/cv-rmvl/rmvl/pull/212)
+- 数据组件相关
+  - 简化 `rune` 模块的角点包含数据 [#211](https://github.com/cv-rmvl/rmvl/pull/211)
+  - 为数据组件增加可供修改的获取运行时状态类型的方法 `state` [#214](https://github.com/cv-rmvl/rmvl/pull/214)
+
+### 贡献者
+
+<details>
+<summary>rmvl (2 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 2.1.1..2.2.0
+    41  zhaoxi
+     1  drawal
+```
+
+</details>
+
+## version: 1.5.1
+
+*2025-02*
+
+RMVL 1.x 春节更新，错误修复、优化和其他新功能已移植到 RMVL 2.2.0
+
+## version: 2.1.1
+
+*2024-12*
+
+RMVL 2.x 平台兼容性更新已发布
+
+### 更新内容
+
+**主要功能**
+
+[[images/rmvl-modules.png]]
+
+- 数据 IO 与通信更新 `(core)`
+  - 串口库支持直接的字符串 IO [#197](https://github.com/cv-rmvl/rmvl/pull/197)
+- 增加 `BUILD_WORLD` 编译选项，以包装成单独的动态库、静态库 `rmvl_world.*` [#202](https://github.com/cv-rmvl/rmvl/pull/202)
+
+**平台支持**
+
+[[images/rmvl-platform.png]]
+
+- 增加 CPack 相关配置，支持 Windows (\*.exe) 和 Debian 系 Linux 发行版 (\*.deb) 的安装包 [#200](https://github.com/cv-rmvl/rmvl/pull/200)
+- 增加 Windows 执行器 [#201](https://github.com/cv-rmvl/rmvl/pull/201)
+
+**硬件设备**
+
+[[images/rmvl-hardware.png]]
+
+- 增加海康机器人 RS-232 光源控制库 [#198](https://github.com/cv-rmvl/rmvl/pull/198), [#200](https://github.com/cv-rmvl/rmvl/pull/200)
+
+### 贡献者
+
+<details>
+<summary>rmvl (2 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 2.1.0..2.1.1 
+     8  zhaoxi
+     3  Cccolt
+```
+
+</details>
+
 ## version: 2.1.0
 
 *2024-11*
 
-RMVL 2.x 秋季更新
+RMVL 2.x 秋季更新已发布
 
 ### 更新内容
 
@@ -60,7 +153,7 @@ git shortlog --no-merges -ns 2.0.0..2.1.0
 
 *2024-11*
 
-RMVL 1.x 秋季更新，下文提到的错误修复、优化和其他新功能已移植到 RMVL 2.1.0
+RMVL 1.x 秋季更新已发布，下文提到的错误修复、优化和其他新功能已移植到 RMVL 2.1.0
 
 这是 RMVL 1.x 系列的最后一个小版本，我们将在未来减少对 RMVL 1.x 的更新，后续基于此版本的改进将以补丁的形式发布。
 
@@ -108,11 +201,19 @@ git shortlog --no-merges -ns 1.4.0..1.5.0
 
 *2024-08*
 
-RMVL 2.x 暑期更新
+多语言、跨平台、低耦合、高兼容的新一代 RMVL 于暑期正式发布，此版本为 RMVL 2.x 系列的首个版本。
 
-### 主题
+### 发布要点
 
-- 多语言、跨平台、低耦合、高兼容
+#### 常规更新
+
+- RMVL 增加了对 Windows 平台的支持，包括但不限于 MSVC 编译器下的编译、安装、测试等功能；
+- 增加了对 Python (>=3.8) 的支持，使用 C++ 到 Python 的生成器制作了 RMVL 的 Python 接口；
+- 以开箱即用的目标继续完善 CMake 构建系统，后续版本会推出有关 CPack 的支持.
+
+#### 架构调整
+
+- RMVL 2.x 与 OpenCV 完全解耦，这也催生出 `algorithm` 模块，将原先 `core` 表示算法的内容迁移至此处
 
 ### 更新内容
 
@@ -168,7 +269,7 @@ git shortlog --no-merges -ns 1.4.0..2.0.0
 
 *2024-08*
 
-RMVL master 暑期更新
+RMVL 1.x 暑期更新已发布
 
 ### 更新内容
 
@@ -234,7 +335,7 @@ git shortlog --no-merges -ns 1.3.0..1.4.0
 
 *2024-05*
 
-RMVL master 五一假期更新
+RMVL 1.x 五一假期更新已发布
 
 ### 更新内容
 
@@ -259,7 +360,7 @@ RMVL master 五一假期更新
 
 - 服务器支持修改名称，并完善例程 [#67](https://github.com/cv-rmvl/rmvl/pull/67)
 - 添加自定义命名空间 [#72](https://github.com/cv-rmvl/rmvl/pull/72)
-- 兼容 v1.14.0 的 open62541 [#87](https://github.com/cv-rmvl/rmvl/pull/87)
+- 兼容 v1.4.0 的 open62541 [#87](https://github.com/cv-rmvl/rmvl/pull/87)
 
 **扩展功能**
 
@@ -288,7 +389,7 @@ git shortlog --no-merges -ns 1.2.1..1.3.0
 
 *2024-03*
 
-RMVL master 3月稳定性更新
+RMVL 1.x 3月稳定性更新已发布
 
 ### 更新内容
 
@@ -337,7 +438,7 @@ git shortlog --no-merges -ns 1.2.0..1.2.1
 
 *2024-02*
 
-RMVL master 春节更新
+RMVL 1.x 春节更新已发布
 
 ### 更新内容
 
@@ -380,7 +481,7 @@ git shortlog --no-merges -ns 1.1.1..1.2.0
 
 *2023-11*
 
-稳定性更新
+RMVL 1.x 秋季稳定性更新已发布
 
 ### 更新内容
 
@@ -413,7 +514,7 @@ git shortlog --no-merges -ns 1.1.0..1.1.1
 
 *2023-11*
 
-RMVL master 秋季更新
+RMVL 1.x 秋季更新已发布
 
 ### 更新内容
 
@@ -424,7 +525,7 @@ RMVL master 秋季更新
 - 架构更新
   - `autoaim` 重命名为 `extra` [#12](https://github.com/cv-rmvl/rmvl/pull/12)
 
-- 文档更新 [#2](https://github.com/cv-rmvl/rmvl/pull/2) [#4](https://github.com/cv-rmvl/rmvl/pull/4) [#15](https://github.com/cv-rmvl/rmvl/pull/15) [#16](https://github.com/cv-rmvl/rmvl/pull/16) [#17](https://github.com/cv-rmvl/rmvl/pull/17) [#22](https://github.com/cv-rmvl/rmvl/pull/22)
+- 文档更新 [#2](https://github.com/cv-rmvl/rmvl/pull/2), [#4](https://github.com/cv-rmvl/rmvl/pull/4), [#15](https://github.com/cv-rmvl/rmvl/pull/15), [#16](https://github.com/cv-rmvl/rmvl/pull/16), [#17](https://github.com/cv-rmvl/rmvl/pull/17), [#22](https://github.com/cv-rmvl/rmvl/pull/22)
 
 - 新版定时模块 `Timer` [#23](https://github.com/cv-rmvl/rmvl/pull/23)
 - 删除不被使用的文件 [#31](https://github.com/cv-rmvl/rmvl/pull/31)
@@ -439,14 +540,14 @@ RMVL master 秋季更新
 
 [[images/rmvl-opcua.png]]
 
-- 基于 open62541 的 OPC UA 支持库 [#27](https://github.com/cv-rmvl/rmvl/pull/27) [#30](https://github.com/cv-rmvl/rmvl/pull/30)
+- 基于 open62541 的 OPC UA 支持库 [#27](https://github.com/cv-rmvl/rmvl/pull/27), [#30](https://github.com/cv-rmvl/rmvl/pull/30)
 
 **扩展功能**
 
 [[images/rmvl-extra.png]]
 
 - 为数据组件添加指向常量的共享指针别名 [#9](https://github.com/cv-rmvl/rmvl/pull/9)
-- 增加视觉标签 `AprilTag` 识别模块 [#11](https://github.com/cv-rmvl/rmvl/pull/11) [#19](https://github.com/cv-rmvl/rmvl/pull/19)
+- 增加视觉标签 `AprilTag` 识别模块 [#11](https://github.com/cv-rmvl/rmvl/pull/11), [#19](https://github.com/cv-rmvl/rmvl/pull/19)
 
 以及其他更新
 
@@ -466,7 +567,7 @@ git shortlog --no-merges -ns 1.0.0..1.1.0
 
 *2023-08*
 
-RMVL master 2023赛季RMUC
+RMVL 1.x 夏季更新已发布，2023 赛季 RMUC 部分功能汇总
 
 ### 贡献者
 
@@ -476,6 +577,40 @@ RMVL master 2023赛季RMUC
 ```
 git shortlog --no-merges -ns 1.0.0
      2  zhaoxi
+```
+
+</details>
+
+<details>
+<summary>srvl (23 contributors)</summary>
+
+统计数据来自 SRVL 1.0.0 至 3.6.0
+
+```
+git shortlog --no-merges -ns
+   269  zhaoxi
+   163  Cccolt
+   150  zhq_zhq
+    88  hyj
+    86  enemy1205
+    76  lynn
+    28  22-视觉-黄裕炯
+    25  LvLv79
+    25  NieveFeng
+    15  23-vision-lrp
+    12  alexlai2860
+    12  fwy
+     9  HKCLynn
+     7  Faraday
+     7  sunflower-knight
+     7  杨工
+     6  alex
+     5  23-Vision-lrp
+     5  杨泽霖
+     4  Rosen
+     4  infantry
+     4  范文宇
+     4  黄裕炯
 ```
 
 </details>
