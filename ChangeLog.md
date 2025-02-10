@@ -4,13 +4,16 @@
 
 *2025-02*
 
-RMVL 2.x 春节更新
+RMVL 2.x 春节更新，后续版本将每半年更新一次
 
 ### 更新内容
 
 **主要功能**
 
 [[images/rmvl-modules.png]]
+
+- `core` 模块
+  - 有关定时器模块的新休眠函数 [#217](https://github.com/cv-rmvl/rmvl/pull/217)
 
 - `algorithm` 算法模块
   - 数值计算与优化算法的性能优化 [#207](https://github.com/cv-rmvl/rmvl/pull/207)
@@ -21,7 +24,15 @@ RMVL 2.x 春节更新
 [[images/rmvl-opcua.png]]
 
 - 增加数据源变量类型，并同步相关类的支持 [#203](https://github.com/cv-rmvl/rmvl/pull/203), [#206](https://github.com/cv-rmvl/rmvl/pull/206)
-- 简化事件、方法回调 [#204](https://github.com/cv-rmvl/rmvl/pull/204), [#205](https://github.com/cv-rmvl/rmvl/pull/205), [#216](https://github.com/cv-rmvl/rmvl/pull/216)
+- 简化事件触发，事件发出者统一为 `rm::nodeServer` [#204](https://github.com/cv-rmvl/rmvl/pull/204)
+- 简化方法节点的回调函数 [#205](https://github.com/cv-rmvl/rmvl/pull/205), [#216](https://github.com/cv-rmvl/rmvl/pull/216)
+- 变量（类型）节点支持从字符串字面量的转换构造 [#218](https://github.com/cv-rmvl/rmvl/pull/218)
+
+**平台支持**
+
+[[images/rmvl-platform.png]]
+
+- 库文件后缀仅在 MSVC 编译工具链下生效 [#219](https://github.com/cv-rmvl/rmvl/pull/219)
 
 **扩展功能**
 
@@ -31,16 +42,18 @@ RMVL 2.x 春节更新
 - 数据组件相关
   - 简化 `rune` 模块的角点包含数据 [#211](https://github.com/cv-rmvl/rmvl/pull/211)
   - 为数据组件增加可供修改的获取运行时状态类型的方法 `state` [#214](https://github.com/cv-rmvl/rmvl/pull/214)
+  - 增加支持圆形、矩形以及十字交叉特征的定位点模块 [#220](https://github.com/cv-rmvl/rmvl/issues/220), [#221](https://github.com/cv-rmvl/rmvl/pull/221)
 
 ### 贡献者
 
 <details>
-<summary>rmvl (2 contributors)</summary>
+<summary>rmvl (3 contributors)</summary>
 
 ```
 git shortlog --no-merges -ns 2.1.1..2.2.0
-    41  zhaoxi
-     1  drawal
+    18  zhaoxi
+     1  Cccolt
+     1  tp0108
 ```
 
 </details>
