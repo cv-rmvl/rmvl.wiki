@@ -1,4 +1,105 @@
-# ChangeLog
+# ChangeLog 更新日志
+
+## version: 2.3.0
+
+*2025-09*
+
+RMVL 2.x 秋季更新已发布
+
+### 更新内容
+
+**主要功能**
+
+[[images/rmvl-modules.png]]
+
+- 新增数据 IO 与通信模块 `io`，包含以下内容：[#240](https://github.com/cv-rmvl/rmvl/issues/240), [#265](https://github.com/cv-rmvl/rmvl/pull/265)
+  - 新的基于 C++20 的异步协程框架，包含调度器、等待器、协程任务和异步定时器 [#258](https://github.com/cv-rmvl/rmvl/issues/258)
+  - 完善的链路层设施：串口通信模块（支持同步阻塞、同步非阻塞、异步非阻塞）[#261](https://github.com/cv-rmvl/rmvl/issues/261)
+  - 完善的 IPC 设施：管道、消息队列、UDS（支持同步阻塞、异步非阻塞）[#262](https://github.com/cv-rmvl/rmvl/issues/262)
+  - 新的网络层设施：Socket、Acceptor、Connector（支持同步阻塞、异步非阻塞）[#259](https://github.com/cv-rmvl/rmvl/issues/259)
+  - 新的应用层设施：requests 同步/异步请求工具，Webapp HTTP 异步后端框架 [#260](https://github.com/cv-rmvl/rmvl/issues/260)
+- `core` 与其他核心功能更新
+  - PIMPL 移除不完整类型删除器 [#233](https://github.com/cv-rmvl/rmvl/pull/233), [#246](https://github.com/cv-rmvl/rmvl/pull/246)
+  - 调整 `rm::Exception` 异常抛出的输出内容 [#236](https://github.com/cv-rmvl/rmvl/pull/236)
+- `algorithm` 算法模块
+  - 数值计算模块错误修复 [#234](https://github.com/cv-rmvl/rmvl/pull/234)
+  - 增加约束非线性函数的 Lagrange 乘子法求解方式 [#266](https://github.com/cv-rmvl/rmvl/pull/266)
+- 第三方模块更新
+  - `apriltag` 更新至 3.4.3 [#235](https://github.com/cv-rmvl/rmvl/pull/235)（详情见 [AprilRobotics/apriltag@v3.4.3](https://github.com/AprilRobotics/apriltag/releases/tag/v3.4.3)）
+  - 修改 `Eigen3` 库的使用方式 [#250](https://github.com/cv-rmvl/rmvl/pull/250), [#251](https://github.com/cv-rmvl/rmvl/pull/251)
+  - 在构建时会自动安装 ONNX-Runtime 对应的头文件与库文件 [#253](https://github.com/cv-rmvl/rmvl/pull/253)
+- 构建系统更新
+  - CMake 支持用户自定义不低于 17 的 C++ 版本 [#243](https://github.com/cv-rmvl/rmvl/pull/243)
+  - 增加 `ENABLE_RUNIN` Option 变量，以支持 Run In 编译镜像功能 [#247](https://github.com/cv-rmvl/rmvl/pull/247)
+  - 更直观的 CMake 构建信息提示 [#263](https://github.com/cv-rmvl/rmvl/pull/263)
+- 文档更新 [#223](https://github.com/cv-rmvl/rmvl/pull/223), [#229](https://github.com/cv-rmvl/rmvl/pull/229), [#238](https://github.com/cv-rmvl/rmvl/pull/238), [#241](https://github.com/cv-rmvl/rmvl/pull/241), [#264](https://github.com/cv-rmvl/rmvl/pull/264)
+
+**平台与 CI/CD 支持**
+
+[[images/rmvl-platform.png]]
+
+- Windows 平台支持
+  - 修复 Windows 平台相机示例 `<chrono>` 头文件缺失的问题 [#249](https://github.com/cv-rmvl/rmvl/pull/249)
+- Github Actions
+  - 增加 ARM 的编译支持，增加全平台打包支持 [#239](https://github.com/cv-rmvl/rmvl/issues/239), [#244](https://github.com/cv-rmvl/rmvl/pull/244), [#245](https://github.com/cv-rmvl/rmvl/pull/245)
+- 新增 Run In 编译镜像解析工具，并添加至构建系统中，目前支持 `u22` 和 `u24` 两个平台的全功能编译 [#247](https://github.com/cv-rmvl/rmvl/pull/247)
+
+
+**OPC UA 支持**
+
+[[images/rmvl-opcua.png]]
+
+- 异步模型相关功能与简化
+  - 事件监视功能错误修复与优化 [#224](https://github.com/cv-rmvl/rmvl/pull/224)
+  - 客户端定时器回调函数简化，移除 `rm::ClientView` 的参数传入 [#226](https://github.com/cv-rmvl/rmvl/pull/226)
+- 地址空间模型相关类
+  - 统一变量节点的字符串字面量转换构造函数与 `std::string` 转换构造函数 [#228](https://github.com/cv-rmvl/rmvl/pull/228)
+  - 变量（类型）节点新增初始化列表的转换构造函数 [#230](https://github.com/cv-rmvl/rmvl/pull/230)
+  - 单一元素的 `std::vector` 不再会被推导为标量类型 [#242](https://github.com/cv-rmvl/rmvl/pull/242)
+
+**语言及 IDL 支持**
+
+[[images/rmvl-language.png]]
+
+- 移除用户定义转换函数的 Python 绑定，相关功能由 `RMVL_W_SUBST` 宏替代 [#227](https://github.com/cv-rmvl/rmvl/pull/227)
+- 参数模块
+  - 移除废弃成员函数，读写函数保证线程安全，参数规范文件 `*.para` 的解析将保留注释中的空格 [#252](https://github.com/cv-rmvl/rmvl/pull/252)
+
+**硬件设备**
+
+[[images/rmvl-hardware.png]]
+
+- 构建 OPT 光源控制库后将自动安装对应 `libOPTLightControl.so` [#222](https://github.com/cv-rmvl/rmvl/pull/222)
+- 相机模块增加从对应参数类设置相机参数的 `load` 方法 [#248](https://github.com/cv-rmvl/rmvl/issues/248), [#254](https://github.com/cv-rmvl/rmvl/pull/254)
+
+**扩展功能**
+
+[[images/rmvl-extra.png]]
+
+- 数据组件
+  - 移除大部分冗余的构造函数，强制保证使用标准的工厂函数 [#225](https://github.com/cv-rmvl/rmvl/pull/225)
+  - `feature` 模块变更
+    - `anchor` 模块矩形特征增加新的筛选条件 [#232](https://github.com/cv-rmvl/rmvl/pull/232)
+
+### 贡献者
+
+<details>
+
+<summary>rmvl (2 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 2.2.0..2.3.0
+    34  zhaoxi
+     2  liangsuiban888
+```
+
+</details>
+
+## version: 1.5.2
+
+*2025-09*
+
+RMVL 1.x 秋季更新已发布，错误修复、优化和其他新功能已移植到 RMVL 2.3.0
 
 ## version: 2.2.0
 
@@ -23,12 +124,14 @@ RMVL 2.x 春节更新，后续版本将每半年更新一次
 
 [[images/rmvl-opcua.png]]
 
-- 增加数据源变量类型，并同步相关类的支持 [#203](https://github.com/cv-rmvl/rmvl/pull/203), [#206](https://github.com/cv-rmvl/rmvl/pull/206)
-- 简化事件触发，事件发出者统一为 `rm::nodeServer` [#204](https://github.com/cv-rmvl/rmvl/pull/204)
-- 简化方法节点的回调函数 [#205](https://github.com/cv-rmvl/rmvl/pull/205), [#216](https://github.com/cv-rmvl/rmvl/pull/216)
-- 变量（类型）节点支持从字符串字面量的转换构造 [#218](https://github.com/cv-rmvl/rmvl/pull/218)
+- 异步模型相关功能与简化
+  - 增加数据源变量类型，并同步相关类的支持 [#203](https://github.com/cv-rmvl/rmvl/pull/203), [#206](https://github.com/cv-rmvl/rmvl/pull/206)
+  - 简化事件触发，事件发出者统一为 `rm::nodeServer` [#204](https://github.com/cv-rmvl/rmvl/pull/204)
+  - 简化方法节点的回调函数 [#205](https://github.com/cv-rmvl/rmvl/pull/205), [#216](https://github.com/cv-rmvl/rmvl/pull/216)
+- 地址空间模型相关类
+  - 变量（类型）节点支持从字符串字面量的转换构造 [#218](https://github.com/cv-rmvl/rmvl/pull/218)
 
-**平台支持**
+**平台与 CI/CD 支持**
 
 [[images/rmvl-platform.png]]
 
@@ -80,7 +183,7 @@ RMVL 2.x 平台兼容性更新已发布
   - 串口库支持直接的字符串 IO [#197](https://github.com/cv-rmvl/rmvl/pull/197)
 - 增加 `BUILD_WORLD` 编译选项，以包装成单独的动态库、静态库 `rmvl_world.*` [#202](https://github.com/cv-rmvl/rmvl/pull/202)
 
-**平台支持**
+**平台与 CI/CD 支持**
 
 [[images/rmvl-platform.png]]
 
@@ -242,7 +345,7 @@ git shortlog --no-merges -ns 1.4.0..1.5.0
 
 - 文档更新 [#145](https://github.com/cv-rmvl/rmvl/pull/145), [#150](https://github.com/cv-rmvl/rmvl/pull/150), [#153](https://github.com/cv-rmvl/rmvl/pull/153)
 
-**平台支持**
+**平台与 CI/CD 支持**
 
 [[images/rmvl-platform.png]]
 
