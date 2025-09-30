@@ -89,7 +89,7 @@ RMVL 2.x 秋季更新已发布
 
 ```
 git shortlog --no-merges -ns 2.2.0..2.3.0
-    34  zhaoxi
+    41  zhaoxi
      2  liangsuiban888
 ```
 
