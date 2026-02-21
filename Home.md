@@ -13,6 +13,7 @@
 + 存储库:
   + [rmvl](https://github.com/cv-rmvl/rmvl.git) \- 主存储库，包含 RMVL 核心功能、基础算法、OPC UA 支持库，以及视觉相关的扩展功能
   + [rmvl_extensions](https://github.com/cv-rmvl/rmvl-vscode-extension.git) \- 适用于 RMVL 的 Visual Studio Code 扩展
+  + [rmvl_dev_tools](https://github.com/cv-rmvl/rmvl-dev-tools.git) \- 基于 Bash 的 RMVL 命令行开发工具
   
 + 第三方硬件设备资源:
   
@@ -27,9 +28,11 @@
 + 问题与工单:
   + [rmvl](https://github.com/cv-rmvl/rmvl/issues) \- RMVL 模块的一般性问题，以及开发、构建相关问题
   + [rmvl_extensions](https://github.com/cv-rmvl/rmvl-vscode-extension/issues) \- RMVL Visual Studio Code 扩展相关问题
+  + [rmvl_dev_tools](https://github.com/cv-rmvl/rmvl-dev-tools/issues) \- RMVL 命令行开发工具相关问题
 
 + 贡献 ("合并请求 *pull requests*"):
   + [rmvl](https://github.com/cv-rmvl/rmvl/pulls)
   + [rmvl_extensions](https://github.com/cv-rmvl/rmvl-vscode-extension/pulls)
+  + [rmvl_dev_tools](https://github.com/cv-rmvl/rmvl-dev-tools/pulls)
   
 + [贡献指引](How_to_contribute)与[编码规范](code_style)
