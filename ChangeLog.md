@@ -1,5 +1,89 @@
 # ChangeLog 更新日志
 
+## version: 2.4.0
+
+*2026-03*
+
+RMVL 2.x 春季更新已发布
+
+### 更新内容
+
+**主要功能**
+
+[[images/rmvl-modules.png]]
+
+- `io` 模块更新
+  - IPC 增加共享内存支持 [#278](https://github.com/cv-rmvl/rmvl/issues/278)
+  - 增加 `ip::Networkv4` 与 `ip::Networkv6` 类以支持获取网络接口信息 [#285](https://github.com/cv-rmvl/rmvl/pull/285)
+  - 拆解 Socket 类，移除 Unix Domain Socket 支持，重新增设 StreamSocket 和 DgramSocket 类 [#276](https://github.com/cv-rmvl/rmvl/pull/276)
+  - Socket 增加 setsockopt 类似的 `setOption` 功能 [#279](https://github.com/cv-rmvl/rmvl/issues/279), [#281](https://github.com/cv-rmvl/rmvl/pull/281)
+  - Socket 增加同步非阻塞的构造接口 [#293](https://github.com/cv-rmvl/rmvl/issues/293)
+  - Webapp HTTP 后端框架统一并增加 `statics` 中间件 [#268](https://github.com/cv-rmvl/rmvl/pull/268)
+  - Webapp HTTP 后端框架增加路由支持 [#271](https://github.com/cv-rmvl/rmvl/pull/271)
+  - 增加 Websocket 支持 [#303](https://github.com/cv-rmvl/rmvl/pull/303)
+  - 一些错误修复 [#288](https://github.com/cv-rmvl/rmvl/issues/288), [#322](https://github.com/cv-rmvl/rmvl/pull/322), [#323](https://github.com/cv-rmvl/rmvl/pull/323)
+- 新增轻量发布订阅服务 `lpss` 支持，LPSS 是参考 DDS/RTPS 的以数据为中心的基于 UDP 的发布订阅框架，内置自研 NDP、EDP 与 MTP 协议 [#296](https://github.com/cv-rmvl/rmvl/pull/296), [#299](https://github.com/cv-rmvl/rmvl/pull/299), [#304](https://github.com/cv-rmvl/rmvl/pull/304), [#309](https://github.com/cv-rmvl/rmvl/pull/309), [#310](https://github.com/cv-rmvl/rmvl/pull/310), [#311](https://github.com/cv-rmvl/rmvl/pull/311), [#314](https://github.com/cv-rmvl/rmvl/pull/314), [#318](https://github.com/cv-rmvl/rmvl/pull/318), [#321](https://github.com/cv-rmvl/rmvl/pull/321)
+  - 内置 `std`、`geometry`、`sensor`、`viz` 和 `motion` 共 5 类分组的消息类型支持，并提供必要的转换函数 [#297](https://github.com/cv-rmvl/rmvl/pull/297), [#302](https://github.com/cv-rmvl/rmvl/pull/302), [#313](https://github.com/cv-rmvl/rmvl/pull/313), [#315](https://github.com/cv-rmvl/rmvl/pull/315), [#317](https://github.com/cv-rmvl/rmvl/pull/317), [#319](https://github.com/cv-rmvl/rmvl/pull/319)
+  - 增加异步版本的 LPSS 功能，并增设异步版本专属的 `lpss::async::Timer` 类 [#301](https://github.com/cv-rmvl/rmvl/pull/301), [#316](https://github.com/cv-rmvl/rmvl/pull/316)
+  - 过长的 MTP 报文载荷具备自动执行 UDP 数据分片的能力 [#306](https://github.com/cv-rmvl/rmvl/pull/306)
+  - 初步增加机器人规划支持（目前仅支持正运动学解算） [#324](https://github.com/cv-rmvl/rmvl/pull/324)
+- 第三方模块更新
+  - 增加 `json` 支持 [#269](https://github.com/cv-rmvl/rmvl/pull/269), [#283](https://github.com/cv-rmvl/rmvl/pull/283)
+  - 增加 `fmt` 支持 [#282](https://github.com/cv-rmvl/rmvl/issues/282)
+  - 增加 `tinyxml2` 的 XML 解析支持 [#320](https://github.com/cv-rmvl/rmvl/pull/320)
+- 文档更新 [#272](https://github.com/cv-rmvl/rmvl/pull/272), [#284](https://github.com/cv-rmvl/rmvl/pull/284), [#286](https://github.com/cv-rmvl/rmvl/pull/286), [#287](https://github.com/cv-rmvl/rmvl/pull/287), [#291](https://github.com/cv-rmvl/rmvl/issues/291), [#312](https://github.com/cv-rmvl/rmvl/pull/312), [#325](https://github.com/cv-rmvl/rmvl/pull/325)
+- 其他错误修复 [#267](https://github.com/cv-rmvl/rmvl/pull/267)
+
+**平台与 CI/CD 支持**
+
+[[images/rmvl-platform.png]]
+
+- `run_in` 更新
+  - 增加 Tronlong T507 编译镜像的支持 **_（注意 Docker 镜像占用的存储空间较大）_** [#290](https://github.com/cv-rmvl/rmvl/pull/290)
+
+**OPC UA 支持**
+
+[[images/rmvl-opcua.png]]
+
+- 所有功能移动至 `rm::ua` 命名空间中以防止命名冲突 [#270](https://github.com/cv-rmvl/rmvl/pull/270), [#308](https://github.com/cv-rmvl/rmvl/issues/308)
+- 移除 `TransportID` [#274](https://github.com/cv-rmvl/rmvl/pull/274)
+- 增加支持路径搜索的方法调用 [#298](https://github.com/cv-rmvl/rmvl/pull/298)
+
+**语言及 IDL 支持**
+
+[[images/rmvl-language.png]]
+
+- 增加 HTTP 应用层的 Python 支持 [#275](https://github.com/cv-rmvl/rmvl/pull/275)
+- `*.para` 的相关自动生成文件将防止变量、文件名字冲突的情况 [#295](https://github.com/cv-rmvl/rmvl/pull/295)
+
+**硬件设备**
+
+[[images/rmvl-hardware.png]]
+
+- 相机参数设置方式修改为按类型重载的 `set` 以及触发事件的 `trigger` [#300](https://github.com/cv-rmvl/rmvl/pull/300)
+
+**扩展功能**
+
+[[images/rmvl-extra.png]]
+
+- 功能模块
+  - 取消所有虚函数和抽象类（同步更改 Python 绑定），每个类允许有各自独立的接口、返回值 [#305](https://github.com/cv-rmvl/rmvl/issues/305)（这会导致功能模块无法继续向下兼容，由于接口发生较大变动，使用前请务必查看相关文档和示例代码）
+
+### 贡献者
+
+<details>
+
+<summary>rmvl (3 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 2.3.0..2.4.0
+    60  zhaoxi
+     3  nq139
+     1  Cccolt
+```
+
+</details>
+
 ## version: 2.3.0
 
 *2025-09*
@@ -43,7 +127,6 @@ RMVL 2.x 秋季更新已发布
 - Github Actions
   - 增加 ARM 的编译支持，增加全平台打包支持 [#239](https://github.com/cv-rmvl/rmvl/issues/239), [#244](https://github.com/cv-rmvl/rmvl/pull/244), [#245](https://github.com/cv-rmvl/rmvl/pull/245)
 - 新增 Run In 编译镜像解析工具，并添加至构建系统中，目前支持 `u22` 和 `u24` 两个平台的全功能编译 [#247](https://github.com/cv-rmvl/rmvl/pull/247)
-
 
 **OPC UA 支持**
 
