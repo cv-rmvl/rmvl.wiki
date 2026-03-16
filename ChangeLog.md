@@ -45,7 +45,7 @@ RMVL 2.x 春季更新已发布
 
 [[images/rmvl-opcua.png]]
 
-- 所有功能移动至 `rm::ua` 命名空间中以防止命名冲突 [#270](https://github.com/cv-rmvl/rmvl/pull/270), [#308](https://github.com/cv-rmvl/rmvl/issues/308)
+- 重命名 Server 与 Client 以防止命名冲突 [#270](https://github.com/cv-rmvl/rmvl/pull/270)
 - 移除 `TransportID` [#274](https://github.com/cv-rmvl/rmvl/pull/274)
 - 增加支持路径搜索的方法调用 [#298](https://github.com/cv-rmvl/rmvl/pull/298)
 
