@@ -1,5 +1,130 @@
 # ChangeLog 更新日志
 
+## version: 2.5.0
+
+*2026-08*
+
+RMVL 2.x 秋季更新已发布
+
+### 更新内容
+
+**主要功能**
+
+[[images/rmvl-modules.png]]
+
+- CMake 构建系统更新
+  - 完善 `BUILD_WORLD` 编译选项 [#333](https://github.com/cv-rmvl/rmvl/pull/333)
+  - RMVLConfig.cmake 将自动完成 C++ 版本的设置 [#353](https://github.com/cv-rmvl/rmvl/pull/353)
+- 新增日志模块 `logger` [#385](https://github.com/cv-rmvl/rmvl/pull/385)
+- 新增导航框架与系统 `nav`
+  - 基础导航与坐标变换系统 [#388](https://github.com/cv-rmvl/rmvl/pull/388)
+  - 接入无 ROS 视觉里程计与 SLAM 后端 [#393](https://github.com/cv-rmvl/rmvl/pull/393)
+- `lpss` 模块更新
+  - ISO 标准化
+    - 语法标准化，减少由实现定义或未定义行为导致的潜在问题 [#337](https://github.com/cv-rmvl/rmvl/pull/337), [#358](https://github.com/cv-rmvl/rmvl/issues/358)
+    - 修复未使用变量的编译警告 [#359](https://github.com/cv-rmvl/rmvl/issues/359)
+  - 中间件更新
+    - 增加异步版本的 Service/Client 支持 [#374](https://github.com/cv-rmvl/rmvl/pull/374), [#375](https://github.com/cv-rmvl/rmvl/pull/375), [#377](https://github.com/cv-rmvl/rmvl/pull/377), [#382](https://github.com/cv-rmvl/rmvl/pull/382)
+  - 工具更新
+    - 集成并适配 KDL 运动学库 [#331](https://github.com/cv-rmvl/rmvl/pull/331), [#332](https://github.com/cv-rmvl/rmvl/pull/332), [#346](https://github.com/cv-rmvl/rmvl/pull/346)
+    - 提供 `lpss::now` 函数以获取当前时间戳 [#340](https://github.com/cv-rmvl/rmvl/pull/340)
+    - 新增 RobotController 以提供组件化的控制功能 [#342](https://github.com/cv-rmvl/rmvl/pull/342)
+    - 增加共享内存通道的支持 [#357](https://github.com/cv-rmvl/rmvl/pull/357)
+  - MTP 协议更新
+    - 更新至 MT02 但<u>**无法向下兼容**</u> [#356](https://github.com/cv-rmvl/rmvl/pull/356)
+  - 其他
+    - 增加 SIGTERM 信号处理 [#381](https://github.com/cv-rmvl/rmvl/pull/381)
+- `core` 模块更新
+  - 增加 YAML 数据读写功能 [#390](https://github.com/cv-rmvl/rmvl/pull/390)
+- `algorithm` 模块更新
+  - 约束非线性优化算法增加 SQP 功能 [#231](https://github.com/cv-rmvl/rmvl/issues/373)
+  - 调整 math.hpp 中头文件包含顺序 [#344](https://github.com/cv-rmvl/rmvl/pull/344)
+  - 增加 IEKF 紧耦合迭代扩展卡尔曼滤波器 [#348](https://github.com/cv-rmvl/rmvl/issues/348)
+- `io` 模块更新
+  - 修复 io 模块资源类所有权和异步 I/O 问题 [#352](https://github.com/cv-rmvl/rmvl/pull/352)
+  - IPC 模块更新
+    - 共享内存并发初始化竞态问题修复 [#378](https://github.com/cv-rmvl/rmvl/pull/378)
+  - 传输层、网络层更新
+    - Socket 增加 `multiwrite` 和 `multiread` 方法以支持多缓冲区的读写 [#349](https://github.com/cv-rmvl/rmvl/pull/349)
+    - 增加 MTU 获取功能 [#354](https://github.com/cv-rmvl/rmvl/pull/354)
+    - 增加 SSL/TLS 支持 [#277](https://github.com/cv-rmvl/rmvl/issues/277)
+    - Webapp 功能更新 [#379](https://github.com/cv-rmvl/rmvl/pull/379), [#380](https://github.com/cv-rmvl/rmvl/pull/380)
+  - 应用层更新
+    - 增加 HTTP Server 可执行程序 [#364](https://github.com/cv-rmvl/rmvl/pull/364)
+    - CORS 中间件增加 OPTIONS 请求过滤 [#368](https://github.com/cv-rmvl/rmvl/pull/368)
+    - 对于 `statics` 中间件以及 `sendFile` 函数，增强文件处理（路由）功能 [#372](https://github.com/cv-rmvl/rmvl/pull/372)
+- `ml` 模块更新
+  - 修复分类网络返回值抛出 bad_any_cast 异常的错误 [#355](https://github.com/cv-rmvl/rmvl/pull/355)
+  - ort 模块取消多态结构，改为纯继承关系 [#384](https://github.com/cv-rmvl/rmvl/pull/384)
+- 第三方模块更新
+  - 增加 `rapidyaml` 支持 [#387](https://github.com/cv-rmvl/rmvl/pull/387)
+- 兼容性更新
+  - 增加 OpenCV 5.x 系列支持 [#366](https://github.com/cv-rmvl/rmvl/pull/366)
+- 文档更新 [#326](https://github.com/cv-rmvl/rmvl/pull/326), [#328](https://github.com/cv-rmvl/rmvl/issues/328), [#335](https://github.com/cv-rmvl/rmvl/pull/335), [#341](https://github.com/cv-rmvl/rmvl/pull/341), [#343](https://github.com/cv-rmvl/rmvl/pull/343), [#347](https://github.com/cv-rmvl/rmvl/pull/347), [#351](https://github.com/cv-rmvl/rmvl/pull/351), [#360](https://github.com/cv-rmvl/rmvl/pull/360), [#365](https://github.com/cv-rmvl/rmvl/pull/365), [#383](https://github.com/cv-rmvl/rmvl/pull/383), [#392](https://github.com/cv-rmvl/rmvl/pull/392)
+
+**平台与 CI/CD 支持**
+
+[[images/rmvl-platform.png]]
+
+- Windows 平台支持
+  - 支持 VS 2026 编译工具链 [#327](https://github.com/cv-rmvl/rmvl/issues/327), [#329](https://github.com/cv-rmvl/rmvl/pull/329)
+  - 补充 MSVC 下游编译兼容选项 [#389](https://github.com/cv-rmvl/rmvl/pull/389)
+- ARM 架构支持
+  - 修复 htons 和 ntohs 为宏时，编译报错的问题 [#345](https://github.com/cv-rmvl/rmvl/pull/345)
+- Github Actions
+  - 增加 Ubuntu 26.04 CI/CD 支持
+  - KDT 集成测试平台更新 [#376](https://github.com/cv-rmvl/rmvl/issues/376)
+  - 非 Windows 平台开启 `CPACK_SET_DESTDIR` [#394](https://github.com/cv-rmvl/rmvl/pull/394)
+
+**OPC UA 支持**
+
+[[images/rmvl-opcua.png]]
+
+- 所有功能增加 `ua` 命名空间 [#350](https://github.com/cv-rmvl/rmvl/pull/350)
+- 适配 open62541-1.5.x [#361](https://github.com/cv-rmvl/rmvl/pull/361)
+
+**语言及 IDL 支持**
+
+[[images/rmvl-language.png]]
+
+- `*.para` 更新
+  - 增加 cv::Rect 支持 [#336](https://github.com/cv-rmvl/rmvl/pull/336)
+  - YAML 加载改为使用 `rm::yaml`，取消 OpenCV 的强制依赖 [#391](https://github.com/cv-rmvl/rmvl/pull/391)
+- `*.msg` 更新
+  - 增加 JSON 序列化支持 [#338](https://github.com/cv-rmvl/rmvl/pull/338)
+  - 重新设计 Time 接口 [#340](https://github.com/cv-rmvl/rmvl/pull/340)
+  - 支持 duration 内置消息类型 [#386](https://github.com/cv-rmvl/rmvl/pull/386)
+- Python 绑定更新
+  - `opcua` 模块的 Python 绑定功能**_被移除_** [#350](https://github.com/cv-rmvl/rmvl/pull/350)
+  - 降低 Pybind 生成耗时 [#371](https://github.com/cv-rmvl/rmvl/pull/371)
+
+**硬件设备支持库**
+
+[[images/rmvl-hardware.png]]
+
+- `light` 模块更新
+  - Hik 光源控制器所有方法改为 noexcept [#334](https://github.com/cv-rmvl/rmvl/pull/334)
+
+### 贡献者
+
+<details>
+<summary>rmvl (3 contributors)</summary>
+
+```
+git shortlog --no-merges -ns 2.4.0..2.5.0
+    69  zhaoxi
+     7  Nq139
+     1  Bella
+```
+
+</details>
+
+## version: 1.5.3
+
+*2026-08*
+
+RMVL 1.x 秋季更新已发布，错误修复、优化和其他新功能已移植到 RMVL 2.5.0
+
 ## version: 2.4.0
 
 *2026-03*
@@ -56,7 +181,7 @@ RMVL 2.x 春季更新已发布
 - 增加 HTTP 应用层的 Python 支持 [#275](https://github.com/cv-rmvl/rmvl/pull/275)
 - `*.para` 的相关自动生成文件将防止变量、文件名字冲突的情况 [#295](https://github.com/cv-rmvl/rmvl/pull/295)
 
-**硬件设备**
+**硬件设备支持库**
 
 [[images/rmvl-hardware.png]]
 
@@ -148,7 +273,7 @@ RMVL 2.x 秋季更新已发布
 - 参数模块
   - 移除废弃成员函数，读写函数保证线程安全，参数规范文件 `*.para` 的解析将保留注释中的空格 [#252](https://github.com/cv-rmvl/rmvl/pull/252)
 
-**硬件设备**
+**硬件设备支持库**
 
 [[images/rmvl-hardware.png]]
 
@@ -273,7 +398,7 @@ RMVL 2.x 平台兼容性更新已发布
 - 增加 CPack 相关配置，支持 Windows (\*.exe) 和 Debian 系 Linux 发行版 (\*.deb) 的安装包 [#200](https://github.com/cv-rmvl/rmvl/pull/200)
 - 增加 Windows 执行器 [#201](https://github.com/cv-rmvl/rmvl/pull/201)
 
-**硬件设备**
+**硬件设备支持库**
 
 [[images/rmvl-hardware.png]]
 
@@ -328,7 +453,7 @@ RMVL 2.x 秋季更新已发布
 
 - 分别为客户端和服务端增加循环定时器 [#171](https://github.com/cv-rmvl/rmvl/pull/171)
 
-**硬件设备**
+**硬件设备支持库**
 
 [[images/rmvl-hardware.png]]
 
@@ -606,7 +731,7 @@ RMVL 1.x 3月稳定性更新已发布
 - 解决 `C/S` 以及 `Pub/Sub` 的所有内存泄漏问题，缩短因初始化配置导致的通信延迟 [#56](https://github.com/cv-rmvl/rmvl/pull/56)
 - 添加服务器与客户端的例程 [#61](https://github.com/cv-rmvl/rmvl/pull/61)
 
-**硬件设备**
+**硬件设备支持库**
 
 [[images/rmvl-hardware.png]]
 
@@ -650,7 +775,7 @@ RMVL 1.x 春节更新已发布
 - 解决 SerialPort 的 Bug [#51](https://github.com/cv-rmvl/rmvl/issues/51)
 - 文档更新 [#43](https://github.com/cv-rmvl/rmvl/pull/43)
 
-**硬件设备**
+**硬件设备支持库**
 
 [[images/rmvl-hardware.png]]
 
@@ -729,7 +854,7 @@ RMVL 1.x 秋季更新已发布
 - 新版定时模块 `Timer` [#23](https://github.com/cv-rmvl/rmvl/pull/23)
 - 删除不被使用的文件 [#31](https://github.com/cv-rmvl/rmvl/pull/31)
 
-**硬件设备**
+**硬件设备支持库**
 
 [[images/rmvl-hardware.png]]
 
