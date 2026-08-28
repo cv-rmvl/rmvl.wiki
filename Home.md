@@ -5,7 +5,6 @@
 + :books: [用户手册](https://cv-rmvl.github.io):
   + 开发中: [2.x](https://cv-rmvl.github.io/docs/2.x), [1.x](https://cv-rmvl.github.io/docs/1.x)
   + 最新发布: [2.5.0](https://cv-rmvl.github.io/docs/2.5.0), [1.5.3](https://cv-rmvl.github.io/docs/1.5.3)
-
 + :hammer_and_wrench: [更新日志](ChangeLog) \- RMVL 每个发行版的更新内容
 + :gear: [RDT-CLI](https://github.com/cv-rmvl/rmvl-dev-tools) \- RMVL 开发工具，包含 Bash/PowerShell 的 RMVL CLI、LPSS CLI 工具
 + :test_tube: [KDT](https://cv-rmvl.github.io/kdt) \- 关键字驱动的 RMVL 集成测试平台
